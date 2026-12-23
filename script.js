@@ -1,0 +1,21 @@
+const menuToggle=document.getElementById("menuToggle");
+const navMenu=document.querySelector(".nav-menu");
+menuToggle.addEventListener("click",()=>{navMenu.classList.toggle("active");const icon=menuToggle.querySelector("i");icon.classList.toggle("fa-bars");icon.classList.toggle("fa-xmark");});
+document.querySelectorAll(".nav-menu a").forEach(link=>link.addEventListener("click",()=>{navMenu.classList.remove("active");const icon=menuToggle.querySelector("i");icon.classList.remove("fa-xmark");icon.classList.add("fa-bars");}));
+const backToTop=document.getElementById("backToTop");
+window.addEventListener("scroll",()=>{backToTop.classList.toggle("show",window.scrollY>500);});
+backToTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("contactForm").addEventListener("submit",function(e){
+e.preventDefault();
+const name=document.getElementById("name").value;
+const email=document.getElementById("email").value;
+const subject=document.getElementById("subject").value;
+const message=document.getElementById("message").value;
+const receiver="koppudeekshitha@gmail.com";
+const body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\n\nMessage:\n"+message);
+window.location.href=`mailto:${receiver}?subject=${encodeURIComponent(subject)}&body=${body}`;
+});
+const revealElements=document.querySelectorAll(".skill-card,.project-card,.interest-card,.certificate-card,.timeline-item,.contact-card");
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.style.opacity="1";entry.target.style.transform="translateY(0)";}}),{threshold:.1});
+revealElements.forEach(el=>{el.style.opacity="0";el.style.transform="translateY(30px)";el.style.transition="opacity .6s ease,transform .6s ease";observer.observe(el);});
